@@ -7,6 +7,7 @@ import {
   toDate, daysBetween, fmtShort, fmtRp,
 } from "@/lib/soTimeline";
 import { cn } from "@/lib/utils";
+import KabariCustomer from "@/components/sotimeline/KabariCustomer";
 
 const ICON = {
   so: "📄", yarn_calc: "🧮", yarn_order: "🛒", yarn_in: "🧶", yarn_stock: "📦", yarn_return: "↩️",
@@ -60,6 +61,7 @@ export default function SoTimelineView({ so }) {
           {s.rejectPcs > 0 && <Chip tone="bad">Reject <b>{s.rejectPcs} pcs</b></Chip>}
           {!t.has_yarn_records && <Chip tone="warn">Belum ada catatan benang di YarnTrack</Chip>}
         </div>
+        <div className="mt-3"><KabariCustomer t={t} production={t.production} /></div>
       </div>
 
       <Card className="p-4">

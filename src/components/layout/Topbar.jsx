@@ -35,17 +35,17 @@ export default function Topbar({ onMenu }) {
             )}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-80">
+        <DropdownMenuContent align="end" className="w-96">
           <div className="flex items-center justify-between px-2 py-1.5">
-            <DropdownMenuLabel className="p-0">Notifications</DropdownMenuLabel>
+            <DropdownMenuLabel className="p-0">Notifikasi</DropdownMenuLabel>
             {unread > 0 && (
-              <button onClick={markAllRead} className="text-xs text-primary hover:underline">Mark all read</button>
+              <button onClick={markAllRead} className="text-xs text-primary hover:underline">Tandai semua dibaca</button>
             )}
           </div>
           <DropdownMenuSeparator />
           <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
-              <p className="px-3 py-6 text-center text-sm text-muted-foreground">You're all caught up.</p>
+              <p className="px-3 py-6 text-center text-sm text-muted-foreground">Tidak ada notifikasi baru.</p>
             ) : (
               notifications.map((n) => (
                 <button
@@ -54,7 +54,7 @@ export default function Topbar({ onMenu }) {
                   className={`flex w-full flex-col items-start gap-0.5 px-3 py-2 text-left hover:bg-accent ${!n.is_read ? "bg-primary/5" : ""}`}
                 >
                   <span className="text-sm font-medium">{n.title}</span>
-                  {n.body && <span className="text-xs text-muted-foreground">{n.body}</span>}
+                  {n.body && <span className="whitespace-pre-line text-xs text-muted-foreground">{n.body}</span>}
                   <span className="text-[11px] text-muted-foreground">{formatDateTime(n.created_at)}</span>
                 </button>
               ))

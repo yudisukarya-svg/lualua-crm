@@ -32,6 +32,7 @@ import ArchiveStylePrint from "@/pages/ArchiveStylePrint";
 import SoTimeline from "@/pages/SoTimeline";
 import Attention from "@/pages/Attention";
 import Kpi from "@/pages/Kpi";
+import Tugas from "@/pages/Tugas";
 
 export default function App() {
   return (
@@ -53,6 +54,7 @@ export default function App() {
             <Route path="/archive/style/:id" element={<ArchiveStyle />} />
             <Route path="/perhatian" element={<Attention />} />
             <Route path="/kpi" element={<Kpi />} />
+            <Route path="/tugas" element={<Tugas />} />
             <Route path="/timeline" element={<SoTimeline />} />
             <Route path="/timeline/:so" element={<SoTimeline />} />
             <Route path="/projects" element={<Projects />} />
