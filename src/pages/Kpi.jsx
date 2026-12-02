@@ -231,7 +231,10 @@ export default function Kpi() {
                   <p className="mt-1 text-xs text-muted-foreground">{tierLabel(s.skor)}</p>
                 </div>
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">{s.kpi_terisi}/{s.kpi_total} KPI sudah ada nilai</p>
+              <p className={cn("mt-3 text-xs", s.kpi_terisi < s.kpi_total ? "font-medium text-amber-800" : "text-muted-foreground")}>
+                {s.kpi_terisi}/{s.kpi_total} KPI sudah ada nilai
+                {s.kpi_terisi < s.kpi_total && " — skor & bonus belum final, baru dihitung dari KPI yang sudah ada datanya"}
+              </p>
               {s.evaluasi && (
                 <p className="mt-2 rounded bg-red-100 px-2 py-1 text-xs font-medium text-red-900">Perlu evaluasi — skor di bawah 60{isCurrent ? " (sementara)" : ""}</p>
               )}

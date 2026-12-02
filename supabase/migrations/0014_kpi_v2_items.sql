@@ -346,13 +346,7 @@ select mp.karyawan, mp.kpi,
   mp.e, mp.d,
   mp.e || ' pcs diretur (cacat produksi / ukuran tidak sesuai) dari ' || mp.d || ' pcs terkirim = retur '
     || case when mp.d > 0 then replace(round(100.0 * mp.e / mp.d, 1)::text, '.', ',') else '0' end || '% (batas 2%, tiap 1% di atasnya −10 poin)'
-from mp
-union all
--- KPI kejadian tanpa sample masuk = tetap 100
-select 'Arik', 'Tidak ambil sample di luar kapasitas', 1, 0, 0, 'Belum ada sample masuk bulan ini'
-where not exists (select 1 from g where g.karyawan = 'Arik' and g.kpi = 'Tidak ambil sample di luar kapasitas')
-  and date_trunc('month', p_bulan)::date >= '2026-12-01'
-  and date_trunc('month', p_bulan)::date <= (now() at time zone 'Asia/Makassar')::date;
+from mp;
 $fn$;
 
 revoke all on function public.kpi_auto(date) from public, anon, authenticated;
