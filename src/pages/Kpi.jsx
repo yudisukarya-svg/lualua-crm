@@ -233,7 +233,7 @@ export default function Kpi() {
               </div>
               <p className={cn("mt-3 text-xs", s.kpi_terisi < s.kpi_total ? "font-medium text-amber-800" : "text-muted-foreground")}>
                 {s.kpi_terisi}/{s.kpi_total} KPI sudah ada nilai
-                {s.kpi_terisi < s.kpi_total && " — skor & bonus belum final, baru dihitung dari KPI yang sudah ada datanya"}
+                {s.kpi_terisi < s.kpi_total && " — KPI yang belum ada datanya dihitung 0, jadi skor & bonus belum final"}
               </p>
               {s.evaluasi && (
                 <p className="mt-2 rounded bg-red-100 px-2 py-1 text-xs font-medium text-red-900">Perlu evaluasi — skor di bawah 60{isCurrent ? " (sementara)" : ""}</p>
@@ -349,7 +349,7 @@ export default function Kpi() {
       <Card className="mt-6 p-4 text-sm">
         <p className="font-semibold">Cara penilaian</p>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
-          <li>Nilai tiap KPI = aktual ÷ target × 100 (maksimal 100). Skor = jumlah nilai × bobot, dihitung dari KPI yang sudah ada nilainya.</li>
+          <li>Nilai tiap KPI = aktual ÷ target × 100 (maksimal 100). Skor = jumlah nilai × bobot. Selama bulan berjalan, KPI yang belum ada datanya dihitung 0. Setelah bulan tutup, KPI yang memang tidak ada kejadiannya (mis. tidak ada retur) dianggap tercapai.</li>
           <li>Skor ≥90 = bonus 100% · 80–89 = 75% · 70–79 = 50% · di bawah 70 = tidak ada bonus.</li>
           <li><strong>Skor di bawah 60 = SOP tidak dijalankan → perlu evaluasi</strong> dengan owner.</li>
           <li><strong>KPI gerbang</strong>: kalau aktualnya di bawah batas gerbang, bonus bulan itu hangus walaupun skor total tinggi.</li>
